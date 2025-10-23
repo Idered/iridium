@@ -105,22 +105,8 @@ export class PackageJsonController extends Controller {
   }) {
     this.clientManager.getClient(data.packageJSON).install({
       query: `${data.name}@${data.version}`,
+      exact: !data.originalVersion.startsWith("^"),
     });
-
-    if (data.originalVersion.startsWith("^")) {
-      const path = Uri.joinPath(
-        workspace.workspaceFolders[0].uri,
-        data.packageJSON
-      ).fsPath;
-      const packageJson = JSON.parse(fs.readFileSync(path, "utf8"));
-      if (packageJson.dependencies?.[data.name]) {
-        packageJson.dependencies[data.name] = `^${data.version}`;
-      }
-      if (packageJson.devDependencies?.[data.name]) {
-        packageJson.devDependencies[data.name] = `^${data.version}`;
-      }
-      fs.writeFileSync(path, JSON.stringify(packageJson, null, 2));
-    }
 
     return {};
   }
