@@ -57,10 +57,13 @@ export class BunClient extends Client {
       return all.concat({ name, version, isDevDependency });
     }, []);
   }
-  install({ isDev, query }: { query: string; isDev?: boolean }) {
+  install({ isDev, query, exact }: { query: string; isDev?: boolean, exact?: boolean }) {
     const args = ["add", ...query.split(" ")];
     if (isDev) {
       args.push("-d");
+    }
+    if (exact) {
+      args.push("--exact");
     }
     spawn.sync("bun", args, {
       stdio: "inherit",

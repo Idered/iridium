@@ -37,10 +37,13 @@ export class NpmClient extends Client {
       return all.concat({ name, version, isDevDependency });
     }, []);
   }
-  install({ isDev, query }: { isDev?: boolean; query: string }) {
+  install({ isDev, query }: { isDev?: boolean; query: string, exact?: boolean }) {
     const args = ["install", ...query.split(" ")];
     if (isDev) {
       args.push("--save-dev");
+    }
+    if (exact) {
+      args.push("--save-exact");
     }
     spawn.sync("npm", args, {
       stdio: "inherit",

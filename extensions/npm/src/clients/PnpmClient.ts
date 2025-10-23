@@ -39,10 +39,13 @@ export class PnpmClient extends Client {
       return all.concat({ name, version, isDevDependency });
     }, []);
   }
-  install({ isDev, query }: { query: string; isDev?: boolean }) {
+  install({ isDev, query, exact }: { query: string; isDev?: boolean, exact?: boolean }) {
     const args = ["add", ...query.split(" ")];
     if (isDev) {
       args.push("-D");
+    }
+    if (exact) {
+      args.push("--save-exact");
     }
     spawn.sync("pnpm", args, {
       stdio: "inherit",
